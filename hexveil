@@ -1,0 +1,13 @@
+#!/usr/bin/python3 -I
+"""Portable NETRINIX HEXVEIL entry point."""
+
+import sys
+from pathlib import Path
+
+if sys.version_info < (3, 11):
+    sys.exit("HEXVEIL requires Python 3.11 or newer. https://www.python.org/downloads/")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from veil.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main())

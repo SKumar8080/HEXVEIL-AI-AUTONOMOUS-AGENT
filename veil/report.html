@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'nonce-@@nonce@@'; base-uri 'none'; form-action 'none'">
+<title>@@project@@ · HEXVEIL review</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0a0b0e;--card:#111318;--edge:#292c34;--text:#f5f6fa;--dim:#a1a7b4;--red:#ff4054;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,system-ui,sans-serif}
+main,nav,footer{width:min(1190px,91vw);margin:auto}
+header{border-bottom:1px solid var(--edge);background:#0d0e11}
+nav,footer,.flex,button,.brand,.meta,summary,.filters,dt,.tools{display:flex;align-items:center}
+nav,footer,.tools{justify-content:space-between}
+nav{height:74px}
+.brand{font-size:17px;font-weight:900;letter-spacing:2.3px;gap:12px}
+.brand span{color:var(--dim);font:600 13px var(--mono);letter-spacing:2px;border-left:1px solid #3c3e48;padding-left:16px}
+svg{display:block;flex:none}
+button,input{font:inherit;color:inherit;border:1px solid #343740;background:#15171d;border-radius:7px;padding:9px 15px}
+button{cursor:pointer;gap:9px;font-size:13px;font-weight:550}
+button:hover,input:hover{border-color:#727888;background:#1d2027}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.hero{position:relative;isolation:isolate;padding:45px 0 39px;overflow:hidden}
+.radar{position:absolute;right:0;top:0;width:44%;height:100%;z-index:-1;display:grid;place-items:center;background:radial-gradient(ellipse closest-side,#bb172a49,transparent),radial-gradient(#393038 1px,transparent 1px) center/16px 16px;mask-image:linear-gradient(90deg,transparent,#000 20%,#000 85%,transparent)}
+.radar:before,.radar:after,.orbit{content:"";position:absolute;width:245px;aspect-ratio:1;border:1px solid #ff3c5045;border-radius:50%}
+.radar:after{width:310px;border-color:#ff3c5020}
+.orbit{width:274px;border:1px dashed #ff697a44;animation:spin 60s linear infinite}
+.orbit:before,.orbit:after{content:"";position:absolute;top:49%;left:-3px;width:6px;height:6px;background:#ff354c;box-shadow:0 0 12px #ff354c}
+.orbit:after{left:auto;right:-3px}
+.radar img{width:224px;max-width:84%;filter:drop-shadow(0 13px 15px #000a);z-index:1;animation:float 5s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-5px)}}
+.label,strong,dt,footer,.tag,.rule,em{font:600 12px/1.4 var(--mono);letter-spacing:1.35px;text-transform:uppercase}
+.label{color:var(--red);display:flex;align-items:center;gap:12px}
+.label:before{content:"";background:var(--red);height:2px;width:28px}
+h1,h2,h3,p,dl{margin:0}
+h1{font-size:clamp(38px,5.2vw,74px);letter-spacing:-.057em;line-height:1.14;margin:10px 0 14px;max-width:62%;overflow-wrap:anywhere}
+.meta,code,footer{font:13px/1.45 var(--mono);color:var(--dim);gap:10px;letter-spacing:0;text-transform:none}
+.meta{flex-wrap:wrap}
+.meta svg{color:var(--red)}
+.stats{display:flex;align-items:center;gap:26px;margin-top:27px;font-size:14px;color:#b1b6c0}
+.stats b{font-size:24px;color:var(--text);letter-spacing:-1px;margin-right:6px}
+.stats span+span{padding-left:25px;border-left:1px solid #33353e}
+.line{display:flex;width:54%;height:4px;margin-top:13px;gap:4px;background:var(--edge);border-radius:5px;overflow:hidden}
+.high{--c:#ff485c}.medium{--c:#ffb650}.low{--c:#73aaff}.info{--c:#b5bfce}
+i{display:block;background:var(--c)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;border-top:1px solid var(--edge);padding-top:32px}
+h2{font-size:24px;letter-spacing:-.7px}
+.tools{gap:16px;flex-wrap:wrap}
+.search{position:relative;display:flex;align-items:center}
+.search svg{position:absolute;left:12px;color:var(--dim)}
+input{font-size:14px;background:#101116;width:244px;padding:10px 12px 10px 38px}
+input::placeholder{color:var(--dim)}
+.filters{gap:7px;flex-wrap:wrap;margin:19px 0}
+.filters button{background:transparent;border-color:transparent;padding:7px 12px;color:#c2c6d0}
+.filters button:hover,.filters [aria-pressed=true]{color:white;background:#20232b;border-color:#383b46}
+.filters b{font:13px var(--mono);color:var(--dim)}
+.filters i,.tag:before{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.box,.list,.advice{border-radius:12px;border:1px solid var(--edge);background:var(--card)}
+.list{overflow:hidden}
+details+details{border-top:1px solid var(--edge)}
+summary{cursor:pointer;padding:19px 21px;gap:20px;list-style:none}
+summary:hover{background:#ffffff04}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline-offset:-3px}
+.desc{flex:1;min-width:0;overflow-wrap:anywhere}
+.desc b{font-size:15px;font-weight:600}
+code{display:block;margin-top:4px}
+.tag{display:flex;justify-content:center;align-items:center;gap:7px;min-width:85px;color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);font-size:11px;border-radius:5px;padding:6px;letter-spacing:.7px}
+.tag:before{content:""}
+.rule{color:var(--dim);letter-spacing:.5px;overflow-wrap:anywhere;max-width:22%}
+.chev{width:8px;height:8px;border-right:1.5px solid var(--dim);border-bottom:1.5px solid var(--dim);transform:rotate(45deg);margin:0 4px 4px 0}
+[open] .chev{transform:rotate(225deg);margin-top:6px}
+.remedy{margin:0 32px 19px 126px;max-width:590px;color:#c2c6cf;font-size:14px}
+.remedy strong{display:block;margin-bottom:5px;color:#e1e3ea;font-size:11px}
+.box,.advice{padding:23px;margin-bottom:18px;overflow-wrap:anywhere}
+.priority{background:linear-gradient(130deg,#261419,var(--card) 85%);border-color:#49272e}
+strong{color:#ff6879}
+h3{font-size:20px;line-height:1.3;letter-spacing:-.4px;margin:16px 0 10px}
+p,dd{color:#c4c7cf;font-size:14px}
+dt{color:var(--dim);font-size:11px;margin-top:16px}
+dd{margin:3px 0 0}
+.box h2{font-size:18px;letter-spacing:-.3px}
+.warning,.advice{margin:0 0 20px;padding:16px;border-left:3px solid #ffb650;background:#221c16;color:#ffcf8d;overflow-wrap:anywhere}
+.advice{background:var(--card);border-left-color:var(--red)}
+.advice p{margin-top:9px}
+em{font-size:10px;color:#80eac4;margin-left:10px}
+#empty{text-align:center;padding:42px}
+#status{padding-top:14px;color:var(--dim);font:13px var(--mono)}
+footer{margin:45px auto 0;padding:22px 0 32px;border-top:1px solid var(--edge);flex-wrap:wrap}
+@media(max-width:970px){.layout{grid-template-columns:1fr}aside{display:grid;grid-template-columns:1fr 1fr;gap:16px}.stats{gap:12px}.stats span+span{padding-left:12px}}
+@media(max-width:660px){
+nav{height:62px}.brand{font-size:14px;gap:8px}.brand span{display:none}.brand svg{width:27px}button{padding:8px 10px}
+.hero{padding:30px 0}.radar{width:32%;height:112px;top:10px}.radar img{width:92px}.orbit,.radar:before,.radar:after{width:100px}.label{font-size:10px;gap:5px}.label:before{width:12px}
+h1{font-size:clamp(27px,7vw,40px);margin-bottom:29px}.stats{font-size:12px;margin-top:15px;gap:8px;flex-wrap:wrap}.stats b{font-size:18px}.line{width:100%}
+aside{display:block}.filters{gap:3px}.filters button{padding:6px;gap:5px;font-size:12px}.filters b{font-size:11px}
+input,.search{width:100%}summary{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:14px}.tag{justify-self:start}.desc{grid-row:2;grid-column:1/-1}.rule{max-width:120px}.remedy{margin:0 14px 16px}.layout{padding-top:22px}.meta{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media print{
+:root{color-scheme:light;--bg:white;--text:black;--dim:#333;--edge:#bbb;--card:white}
+*{color:black!important;background:white!important;animation:none!important}
+nav button,.radar,.filters,.search,.chev,.line,#status{display:none}
+.layout,aside{display:block}.box,details{break-inside:avoid}.hero{padding:16px 0}h1{font-size:35px;max-width:none}.list{margin-bottom:20px}
+}
+</style>
+</head>
+<body>
+<header><nav><div class="brand"><svg width="38" height="32" viewBox="0 0 38 32" fill="#ff354b" aria-hidden="true"><path d="M1 29V3h7l22 26h-9L8 14v15zM15 3h9l6 7V3h7v26z"/></svg>NETRINIX <span>HEXVEIL</span></div>
+<button id="print"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h2"/></svg>Print report</button></nav></header>
+<main>
+<section class="hero">
+<div class="radar"><div class="orbit"></div><img alt="HEXVEIL gray hat" src="data:image/png;base64,@@logo@@"></div>
+<div class="label">@@mode@@ review</div><h1>@@project@@</h1>
+<div class="meta"><svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" fill="none"><circle cx="8" cy="8" r="6.5"/><path d="M8 4v4l3 2"/></svg>@@date@@@@changes@@</div>
+<div class="stats"><span><b>@@total@@</b> findings</span><span><b>@@files@@</b> files</span><span><b>@@merged@@</b> duplicates merged</span></div>
+<div class="line">@@bands@@</div>
+</section>
+@@notes@@
+<div class="layout"><section>
+<div class="tools"><h2>Findings</h2>
+<label class="search"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 5 5"/></svg>
+<input type="search" placeholder="Search findings…" aria-label="Search findings" id="query"></label></div>
+<div class="filters" role="group" aria-label="Priority"><button data-priority="all" aria-pressed="true">All <b>@@total@@</b></button>@@filters@@</div>
+<div class="list">@@rows@@<p id="empty" hidden>No matching findings.</p></div><div role="status" id="status"></div>
+</section><aside>
+<div class="box priority"><strong>First priority</strong><h3>@@focus@@</h3><p>@@fix@@</p></div>
+<div class="box"><h2>Review details</h2><dl><dt>Coverage · @@health@@</dt><dd>@@checks@@</dd><dt>Advisor</dt><dd>@@provider@@</dd><dt>Ranking</dt><dd>Priority, then new findings and recurring rules.</dd><dt>Scope</dt><dd>Local files or imported results only. Confirm each finding before making changes.</dd></dl></div>
+</aside></div>
+</main>
+<footer><span>NETRINIX / HEXVEIL v@@version@@</span><span>Offline report · Review before sharing</span></footer>
+<script nonce="@@nonce@@">
+const rows=[...document.querySelectorAll('details')], buttons=[...document.querySelectorAll('[data-priority]')], input=document.querySelector('#query');
+let priority='all', saved=[];
+function filter(){
+ let count=0;
+ for(const row of rows){
+   row.hidden=(priority!=='all'&&row.dataset.level!==priority)||!row.textContent.toLowerCase().includes(input.value.trim().toLowerCase());
+   if(!row.hidden) count++;
+ }
+ document.querySelector('#empty').hidden=!!count;
+ document.querySelector('#status').textContent=count+' of '+rows.length+' findings';
+}
+buttons.forEach(btn=>btn.onclick=()=>{priority=btn.dataset.priority;buttons.forEach(b=>b.setAttribute('aria-pressed',b===btn));filter()});
+input.oninput=filter;
+document.querySelector('#print').onclick=()=>window.print();
+window.onbeforeprint=()=>{saved=rows.map(r=>[r.open,r.hidden]);rows.forEach(r=>{r.open=true;r.hidden=false});document.querySelector('#empty').hidden=!!rows.length};
+window.onafterprint=()=>{rows.forEach((r,i)=>r.open=saved[i][0]);filter()};
+filter();
+</script></body></html>
